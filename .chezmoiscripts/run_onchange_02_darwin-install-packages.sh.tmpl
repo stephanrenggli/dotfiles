@@ -2,6 +2,14 @@
 #!/bin/bash
 set -e
 
+if ! command -v brew >/dev/null 2>&1; then
+    for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+        if [ -x "$brew_bin" ]; then
+            eval "$("$brew_bin" shellenv)"
+            break
+        fi
+    done
+fi
 brew bundle install --file=/dev/stdin <<EOF
 {{ range .packages.darwin.tap -}}
 tap {{ . | quote }}, trusted: true

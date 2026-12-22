@@ -46,6 +46,7 @@ packages:
       - htop
       - ncdu
       - unzip
+      - zsh
     tap: []
     brew:
       - fzf
