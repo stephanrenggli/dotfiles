@@ -4,7 +4,9 @@
 
 To install chezmoi and initialize the configs run:
 
-`sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply --ssh stephanrenggli`
+```bash
+sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply --ssh stephanrenggli
+```
 
 ## Post Install
 
