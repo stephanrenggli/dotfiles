@@ -27,7 +27,7 @@ alias gcl="git clone"
 alias gs="git status"
 alias ga="git add"
 alias gad="git add ."
-alias gmv=v"git mv"
+alias gmv="git mv"
 alias grm="git rm"
 alias gc="git commit"
 alias gpl="git pull"
@@ -63,4 +63,6 @@ alias sudo='sudo '
 # termshot aliases
 alias ts="termshot --show-cmd --no-shadow"
 alias tsc="ts --clipboard"
-alias tsf="ts --filename ~/Downloads/termshot-$(date +%Y%m%d-%H%M%S%s).png"
+tsf() {
+    ts --filename "$HOME/Downloads/termshot-$(date +%Y%m%d-%H%M%S%s).png" "$@"
+}
