@@ -1,6 +1,12 @@
+{{- if or (not (hasKey . "name")) (not (hasKey . "email")) -}}
+{{- fail "Git name and email must be set in chezmoi data" -}}
+{{- end -}}
+{{- if or (not (.name | trim)) (not (.email | trim)) -}}
+{{- fail "Git name and email must not be empty in chezmoi data" -}}
+{{- end -}}
 [user]
-    email = {{ if hasKey . "email" }}{{ .email | quote }}{{ end }}
-    name = {{ if hasKey . "name" }}{{ .name | quote }}{{ end }}
+    email = {{ .email | quote }}
+    name = {{ .name | quote }}
 
 [core]
     editor = "code --wait "

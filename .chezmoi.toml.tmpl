@@ -1,6 +1,8 @@
+{{- $name := promptStringOnce . "name" "Git name" -}}
+{{- $email := promptStringOnce . "email" "Git email" -}}
 [data]
-    email = "your@email.com"
-    name = "Firstname Lastname"
+    email = {{ $email | quote }}
+    name = {{ $name | quote }}
 
 [edit]
     command = "code"
