@@ -45,6 +45,7 @@ packages:
       - git-lfs
       - htop
       - ncdu
+      - tmux
       - unzip
       - zsh
     tap: []

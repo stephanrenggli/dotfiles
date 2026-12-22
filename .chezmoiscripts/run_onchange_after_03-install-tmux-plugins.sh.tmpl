@@ -1,0 +1,23 @@
+#!/bin/bash
+set -e
+
+# Reinstall plugins when the tmux configuration changes.
+# tmux.conf hash: {{ include "dot_tmux.conf" | sha256sum }}
+
+if ! command -v tmux >/dev/null 2>&1; then
+  echo "tmux is required to install tmux plugins" >&2
+  exit 1
+fi
+
+installer="$HOME/.tmux/plugins/tpm/scripts/install_plugins.sh"
+if [ ! -x "$installer" ]; then
+  echo "tmux plugin manager installer not found: $installer" >&2
+  exit 1
+fi
+
+# Existing tmux servers may predate TPM and lack its plugin path.
+if tmux has-session 2>/dev/null && ! tmux show-environment -g TMUX_PLUGIN_MANAGER_PATH >/dev/null 2>&1; then
+  tmux set-environment -g TMUX_PLUGIN_MANAGER_PATH "$HOME/.tmux/plugins/"
+fi
+
+"$installer"
